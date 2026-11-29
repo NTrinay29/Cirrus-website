@@ -407,6 +407,15 @@ function CTA({ navigate }: { navigate: (p: PageKey) => void }) {
 
 export default function App() {
   const { page, navigate } = useRoute()
+  const handleRouteClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (event.defaultPrevented) return
+    const target = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[data-route]')
+    if (!target || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || target.target === '_blank' || target.hasAttribute('download')) return
+    const route = (Object.keys(routes) as PageKey[]).find((key) => key === target.dataset.route)
+    if (!route) return
+    event.preventDefault()
+    navigate(route)
+  }
   const pages: Record<PageKey, ReactNode> = {
     home: <Home navigate={navigate} />,
     features: <FeaturesPage />,
@@ -415,5 +424,5 @@ export default function App() {
     security: <SecurityPage />,
     faq: <FAQPage />,
   }
-  return <div className="app"><Nav page={page} navigate={navigate} /><main>{pages[page]}</main><Footer navigate={navigate} /></div>
+  return <div className="app" onClick={handleRouteClick}><Nav page={page} navigate={navigate} /><main>{pages[page]}</main><Footer navigate={navigate} /></div>
 }
