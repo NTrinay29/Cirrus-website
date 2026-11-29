@@ -1,0 +1,10 @@
+{
+  "description": "Explore Cirrus, a free self-hosted private cloud that turns your own devices into secure file storage you can access from any browser.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
