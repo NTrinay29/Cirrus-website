@@ -390,9 +390,9 @@
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
 @media (max-width: 1050px) {
-  .hero { grid-template-columns: 1fr; padding-top: 80px; }
+  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 80px; }
   .hero-copy { text-align: center; }.hero-copy > p, .hero h1 { margin-inline: auto; }.button-row, .trust-line { justify-content: center; }
-  .hero-visual { width: 760px; max-width: 95%; margin: auto; }.browser-mockup { width: 100%; transform: none; }
+  .hero-visual { width: min(100%, 760px); max-width: 100%; margin: auto; }.browser-mockup { width: 100%; transform: none; }
   .feature-1, .feature-6 { grid-column: span 7; }.feature-2, .feature-5 { grid-column: span 5; }
   .showcase { grid-template-columns: 1fr; }.showcase .browser-mockup { width: 100%; transform: none; }
 }
