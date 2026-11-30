@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
-type PageKey = 'home' | 'features' | 'how-it-works' | 'download' | 'security' | 'faq'
+type PageKey = 'home' | 'features' | 'how-it-works' | 'download' | 'security' | 'faq' | 'contact'
 
 const routes: Record<PageKey, string> = {
   home: '/',
@@ -9,6 +9,7 @@ const routes: Record<PageKey, string> = {
   download: '/download',
   security: '/security',
   faq: '/faq',
+  contact: '/contact',
 }
 
 function useRoute() {
@@ -72,6 +73,10 @@ function Icon({ name, size = 20 }: { name: string; size?: number }) {
     file: <><path d="M6 3h8l4 4v14H6V3Z" /><path d="M14 3v5h5" /></>,
     device: <><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></>,
     key: <><circle cx="8" cy="15" r="4" /><path d="m11 12 8-8M16 7l3 3" /></>,
+    mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
+    phone: <path d="M7 3H5a2 2 0 0 0-2 2c0 8.84 7.16 16 16 16a2 2 0 0 0 2-2v-2l-5-2-2 3a14 14 0 0 1-7-7l3-2-2-5Z" />,
+    github: <><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.4-3.7 1.4a12.8 12.8 0 0 0-6.7 0C5.8 1.1 4.6 1.5 4.6 1.5a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 3.1 8.7c0 5.2 3.1 6.4 6.1 6.7a3.4 3.4 0 0 0-.9 2.7V22" /></>,
+    linkedin: <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M8 10v7m0-10v.01M12 17v-4a3 3 0 0 1 6 0v4" /></>,
   }
   return <svg className="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
 }
@@ -82,7 +87,7 @@ function Button({ children, to, variant = 'primary', icon }: { children: ReactNo
 
 function Nav({ page, navigate }: { page: PageKey; navigate: (page: PageKey) => void }) {
   const [open, setOpen] = useState(false)
-  const links: [PageKey, string][] = [['features', 'Features'], ['how-it-works', 'How it works'], ['security', 'Security'], ['download', 'Download'], ['faq', 'FAQ']]
+  const links: [PageKey, string][] = [['features', 'Features'], ['how-it-works', 'How it works'], ['security', 'Security'], ['download', 'Download'], ['faq', 'FAQ'], ['contact', 'Contact']]
   const click = (event: React.MouseEvent<HTMLElement>) => {
     const target = (event.target as HTMLElement).closest<HTMLElement>('[data-route]')
     const route = target?.dataset.route as PageKey | undefined
@@ -107,7 +112,7 @@ function Nav({ page, navigate }: { page: PageKey; navigate: (page: PageKey) => v
 }
 
 function Footer({ navigate }: { navigate: (page: PageKey) => void }) {
-  const links: [PageKey, string][] = [['features', 'Features'], ['how-it-works', 'How it works'], ['security', 'Security'], ['download', 'Download'], ['faq', 'FAQ']]
+  const links: [PageKey, string][] = [['features', 'Features'], ['how-it-works', 'How it works'], ['security', 'Security'], ['download', 'Download'], ['faq', 'FAQ'], ['contact', 'Contact us']]
   return (
     <footer className="footer">
       <div className="container footer-grid">
@@ -401,6 +406,36 @@ function FAQPage() {
   return <><PageHero eyebrow="FAQ" title="Questions, answered plainly.">The practical details about hosting, connecting, and keeping your personal cloud available.</PageHero><section className="section container faq-page"><FAQList /><aside><span className="feature-icon"><Icon name="globe" /></span><h3>Ready to set up your cloud?</h3><p>Choose a device you already own and follow the guided setup.</p><Button to="download" icon="arrow">Get Cirrus</Button></aside></section></>
 }
 
+function ContactPage() {
+  const contacts = [
+    { label: 'Email', value: 'trinayn29@gmail.com', href: 'mailto:trinayn29@gmail.com', icon: 'mail' },
+    { label: 'Contact number', value: '+91 8296442989', href: 'tel:+918296442989', icon: 'phone' },
+    { label: 'GitHub', value: '@NTrinay29', href: 'https://github.com/NTrinay29', icon: 'github' },
+    { label: 'LinkedIn', value: '@n-trinay', href: 'https://linkedin.com/in/n-trinay', icon: 'linkedin' },
+  ]
+
+  return <>
+    <PageHero eyebrow="Contact us" title="Let’s get in touch.">Have a question about Cirrus or want to connect? Reach out to the creator using any of the links below.</PageHero>
+    <section className="container contact-layout">
+      <article className="contact-intro">
+        <span className="eyebrow">Developer</span>
+        <h2>N TRINAY</h2>
+        <p>Developer of Cirrus.</p>
+        <a className="button button-primary" href="mailto:trinayn29@gmail.com">Send an email <Icon name="arrow" /></a>
+      </article>
+      <div className="contact-methods" aria-label="Contact details">
+        {contacts.map(({ label, value, href, icon }) => (
+          <a className="contact-method" href={href} key={label} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined}>
+            <span className="feature-icon"><Icon name={icon} /></span>
+            <span><small>{label}</small><strong>{value}</strong></span>
+            <Icon name="arrow" size={18} />
+          </a>
+        ))}
+      </div>
+    </section>
+  </>
+}
+
 function CTA({ navigate }: { navigate: (p: PageKey) => void }) {
   return <section className="cta-wrap container"><div className="cta"><div><span className="eyebrow dark">Your files. Your device.</span><h2>Bring your cloud home.</h2><p>Give an old device a useful new job—free, private file access from anywhere.</p></div><a href="/download" className="button button-light" onClick={(e) => { e.preventDefault(); navigate('download') }}>Download Cirrus <Icon name="download" /></a></div></section>
 }
@@ -423,6 +458,7 @@ export default function App() {
     download: <DownloadPage />,
     security: <SecurityPage />,
     faq: <FAQPage />,
+    contact: <ContactPage />,
   }
   return <div className="app" onClick={handleRouteClick}><Nav page={page} navigate={navigate} /><main>{pages[page]}</main><Footer navigate={navigate} /></div>
 }
